@@ -20,3 +20,4 @@
  * Add ability to work with remote repositories (design TBD).
  * Right now the vendor tool only vendors packages into a local project. What would a design look like that would vendor into other namespaces?
  * Consider other features (like "vendor backport" issue #7).
+ * Revisit where to store rewritten packages.
