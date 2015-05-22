@@ -22,4 +22,5 @@
  * Consider other features
   - "vendor backport" issue #7
   - tree shaking on copy
+  - write down in the vendor file where the package came from (URL, file path) if different then the canonical field.
  * Revisit where to store rewritten packages.
