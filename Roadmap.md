@@ -4,7 +4,6 @@
   - dynamically write new package tree in new GOPATH
   - vendor files
   - verify for correctness
- * Currently the tool expects all vendor files to be found in "internal/vendor.json". This restriction has been lifted. When searching for external vendor files only look for "vendor.json".
 
 ### 2nd Set: Performance and Reuse
  * Refactor how the internals work. (depends on adding tests)
