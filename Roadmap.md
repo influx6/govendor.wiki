@@ -1,8 +1,4 @@
 ### 1st Set: Conformance and Tests
- * Update the vendor tool to use the latest vendor spec:
-  - change upper case to lower
-  - change vendor to canonical
-  - preserve unknown fields ([un]marshal to map[string]interface{})
  * Add tests:
   - Setup artificial GOPATH
   - dynamically write new package tree in new GOPATH
