@@ -6,6 +6,75 @@ This document provides as much as possible an extensively lists of quick referen
 
 ----------
 
+#### Import Path Filters Arguments
+Import path filters in govendor provide a means of filtering import paths in commands that support them, allowing more fine grained control of package path being vendored
+
+e.g
+
+-    Match individual giving package path:
+
+```bash
+github.com/user/supercool
+github.com/user/supercool/anotherpkg
+```
+
+  - Match on any existing Go package that the project uses with top level name "supercool"
+```
+github.com/user/supercool/...
+```
+
+-     Match the package "supercool" and also copy all sub-folders.
+		*Will copy non-Go files and Go packages that aren't used.*
+```
+github.com/user/supercool/^
+```
+
+----------
+
+#### Status Arguments
+Govendor supports specific status arguments that allows control of package imports and also which packages gets affected by commands issued. This status are specific to commands that respect them. 
+			
+*Each status has a shorthand that uses its first initial letters.*
+
+Each will be display in a format: `command/shorthand - [Description]`
+
+```
+external/e - package does not share root path
+```
+
+```
+vendor/v - vendor folder; copied locally
+```
+
+```
+unused/u - the package has been copied locally, but isn't used
+```
+
+```
+local/l - shares the root path and is not a vendor package
+```
+
+```
+missing/m - referenced but not found in GOROOT or GOPATH
+```
+
+```
+std/st - standard library package
+```
+
+```
+program/pr - package is a main package
+```
+
+```
+outside - external + missing
+```
+
+```
+all - all of the above status
+```
+----------
+
 
 ### Setting up Govendor with a new Go project
 
@@ -33,7 +102,7 @@ govendor update +v
 govendor list
 ```
 
-### Remove all
+### Remove all vendored packages
 
 ```bash
 govendor remove +v
@@ -55,6 +124,89 @@ govendor add github.com/ardanlabs/kit/...
 
 ```bash
 govendor update github.com/ardanlabs/kit
-
 ```
+### Add/Update/Remove a package with its directory tree
+
+```bash
+govendor add -tree github.com/ardanlabs/kit
+```
+```bash
+govendor update -tree github.com/ardanlabs/kit
+```
+```bash
+govendor remove -tree github.com/ardanlabs/kit
+```
+
+### Add/Update/Remove package into vendored packages but use shortest version if conflict arises
+```bash
+govendor add -short github.com/ardanlabs/kit
+```
+```bash
+govendor update -short github.com/ardanlabs/kit
+```
+```bash
+govendor remove -short github.com/ardanlabs/kit
+```
+
+### Add/Update/Remove package into vendored packages but use longest version if conflict arises
+```bash
+govendor add -long github.com/ardanlabs/kit
+```
+```bash
+govendor update -long github.com/ardanlabs/kit
+```
+```bash
+govendor remove -long github.com/ardanlabs/kit
+```
+
+### Dry run package addition, update or removal process only printing actions that would be taken
+```bash
+govendor add -n github.com/ardanlabs/kit
+```
+```bash
+govendor update -n github.com/ardanlabs/kit
+```
+```bash
+govendor remove -n github.com/ardanlabs/kit
+```
+
+### Migrate package to use govendor instead of internal system
+
+```bash
+govendor migrate internal
+```
+
+### Migrate package to use govendor instead of godep
+
+```bash
+govendor migrate godep
+```
+
+### Migrate package to use govendor dependency with auto detect
+
+```bash
+govendor migrate auto
+```
+
+###  Run go command in package and subpackage
+Supported Commands: `[fmt, build, install, clean, test, vet, generate]`
+
+```bash
+govendor [command] +status +import-path-filter
+```
+
+- Fmt format all packages,  subpackages and vendored packages
+
+```bash
+govendor fmt all
+```
+- Fmt format only local non-vendored packages
+```bash
+govendor fmt +local
+```
+- Fmt format unused vendored
+```bash
+govendor fmt +unused
+```
+
 
