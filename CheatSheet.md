@@ -248,8 +248,9 @@ govendor fmt +unused
 ```
 
 
-### Govendor vendor.json
-Govendor uses a json document found within your `./vendor` folder, appropriately named `vendor.json`, this file will contain all necessary information to keep track, update and sort the dependencies for your respective packages accordingly.
+### Govendor Manifest File:  `./vendor/vendor.json`
+
+Govendor uses a json document as its manifest file, found within your packages `./vendor` directory, appropriately named `vendor.json`, this file will contain all necessary information to keep track, update and sort the dependencies for your respective packages accordingly.
 
 The file provides a optional means of setting ignore flags which allows `govendor` to ignore specific build tags, tests files, and architecture tags as necessary.
 
