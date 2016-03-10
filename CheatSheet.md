@@ -6,6 +6,16 @@ This document provides as much as possible an extensively lists of quick referen
 
 ----------
 
+### Go 1.5 Vendor Flag
+Using govendor with go1.5 runtime requires setting the vendor experiement flag to be 
+enabled to have govendor function as appropriately with respective to your underline command line shell or environment.
+
+```bash
+export GO15VENDOREXPERIMENT=1
+```
+
+----------
+
 #### Import Path Filters Arguments
 Import path filters in govendor provide a means of filtering import paths in commands that support them, allowing more fine grained control of package path being vendored
 
@@ -98,8 +108,34 @@ govendor update +v
 
 ### List all dependencies
 
+- List all dependencies both internal and external to the project even if not vendored
+
 ```bash
 govendor list
+```
+
+- List all vendor files which are external to the project
+
+```bash
+govendor list +externa
+```
+
+- List all local and command line dependencies internal to package
+
+```bash
+govendor list +local,^prog 
+```
+
+- List all vendored, local command line package and all commandline external to package
+
+```bash
+    govendor list +vend,prog +local,program
+```
+
+- List all local dependencies without vendored status
+
+```bash
+ govendor list -no-status +local
 ```
 
 ### Remove all vendored packages
@@ -195,7 +231,9 @@ Supported Commands: `[fmt, build, install, clean, test, vet, generate]`
 govendor [command] +status +import-path-filter
 ```
 
-- Fmt format all packages,  subpackages and vendored packages
+*Example: Using the fmt command with govendor*
+
+- Format all  packages,  subpackages and vendored packages with `fmt`
 
 ```bash
 govendor fmt all
@@ -210,3 +248,15 @@ govendor fmt +unused
 ```
 
 
+### Govendor vendor.json
+Govendor uses a json document found within your `./vendor` folder, appropriately named `vendor.json`, this file will contain all necessary information to keep track, update and sort the dependencies for your respective packages accordingly.
+
+The file provides a optional means of setting ignore flags which allows `govendor` to ignore specific build tags, tests files, and architecture tags as necessary.
+
+Example: To ignore all `test` and `appengine` build tags and corresponding files.
+
+```json
+{
+    "ignore": "test appengine",
+}
+```
